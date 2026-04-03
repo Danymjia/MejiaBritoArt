@@ -271,8 +271,15 @@ export default function Gallery() {
       {selectedArtwork && (
         <div className="modal-overlay modern-modal-overlay" onClick={() => setSelectedArtwork(null)} data-lenis-prevent>
           <div className="modal-content modern-dark animate-fade-up" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-grid">
-              <div className="modal-image-container">
+            <div className="modal-grid modern-modal-grid">
+              <div className="modal-top-bar modern-modal-header">
+                 <span className="modal-cat-badge">{selectedArtwork.category}</span>
+                 <button className="back-link back-link-underlined" onClick={() => setSelectedArtwork(null)}>
+                   REGRESAR
+                 </button>
+              </div>
+
+              <div className="modal-image-container modern-modal-image">
                 <div className="modal-image">
                   {!modalImgLoaded && !modalImgError && (
                     <div className="absolute inset-0 flex items-center justify-center text-neutral-600 z-10 w-full h-full">
@@ -330,14 +337,8 @@ export default function Gallery() {
                   </>
                 )}
               </div>
+
               <div className="modal-details modern-details-panel">
-                <div className="modal-top-bar">
-                   <span className="modal-cat-badge">{selectedArtwork.category}</span>
-                   <button className="back-link back-link-underlined" onClick={() => setSelectedArtwork(null)}>
-                     REGRESAR
-                   </button>
-                </div>
-                
                 <div className="modal-info-scroll">
                   <p className="modal-price-huge">$ {selectedArtwork.price} USD</p>
                   <h2 className="modal-title-huge">{selectedArtwork.title}</h2>
@@ -423,7 +424,7 @@ export default function Gallery() {
 
         .categories {
           display: flex;
-          gap: 1rem;
+          gap: 0.5rem;
           flex-wrap: wrap;
           justify-content: center;
         }
@@ -727,13 +728,22 @@ export default function Gallery() {
           display: flex;
           box-shadow: 0 30px 60px rgba(0,0,0,0.6);
         }
-        .modal-grid {
+        .modern-modal-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
+          grid-template-areas: 
+            "image header"
+            "image details";
           width: 100%;
           height: 100%;
         }
-        .modal-image-container {
+        .modern-modal-header {
+          grid-area: header;
+          padding: 3rem 3rem 1.5rem;
+          height: fit-content;
+        }
+        .modern-modal-image {
+          grid-area: image;
           position: relative;
           background: #1A160F;
           height: 100%;
@@ -749,7 +759,8 @@ export default function Gallery() {
           object-fit: contain !important;
         }
         .modern-details-panel {
-          padding: 3rem;
+          grid-area: details;
+          padding: 0 3rem 3rem;
           display: flex;
           flex-direction: column;
           height: 100%;
@@ -927,16 +938,28 @@ export default function Gallery() {
             max-height: 95vh;
             overflow-y: auto;
             flex-direction: column;
+            display: block; /* Disable flex for block scrolling */
           }
-          .modal-grid {
+          .modern-modal-grid {
             grid-template-columns: 1fr;
+            grid-template-areas: 
+              "header"
+              "image"
+              "details";
             height: auto;
           }
-          .modal-image-container {
-            height: 50vh;
+          .modern-modal-header {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05); /* Rectangle look */
+            margin-bottom: 0;
+            display: flex;
+            justify-content: space-between;
+          }
+          .modern-modal-image {
+            height: 45vh;
           }
           .modern-details-panel {
-            padding: 2.5rem 1.5rem;
+            padding: 2rem 1.5rem;
             height: auto;
             overflow: visible;
           }
@@ -1000,6 +1023,23 @@ export default function Gallery() {
           color: white;
           background: rgba(255, 255, 255, 0.1);
           font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+          .pagination {
+            gap: 0.8rem;
+            margin-top: 4rem;
+          }
+          .pagination-btn {
+            padding: 0.6rem 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+          }
+          .page-num {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+          }
         }
       `}</style>
     </div>

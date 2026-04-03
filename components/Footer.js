@@ -251,7 +251,8 @@ export default function Footer() {
             grid-column: 1 / -1;
           }
           .footer-wordmark span {
-            font-size: clamp(3rem, 18vw, 7rem);
+            font-size: clamp(3rem, 16vw, 5rem);
+            margin-top: 1rem;
           }
         }
       `}</style>

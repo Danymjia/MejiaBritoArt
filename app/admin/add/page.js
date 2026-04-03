@@ -367,7 +367,7 @@ export default function AddArtwork() {
 
         .btn-submit {
           background: var(--foreground);
-          color: white;
+          color: #ffffff !important;
           padding: 1.2rem 3rem;
           font-weight: 700;
           text-transform: uppercase;
@@ -375,6 +375,14 @@ export default function AddArtwork() {
           display: flex;
           align-items: center;
           gap: 1rem;
+          border-radius: 8px;
+          border: none;
+          cursor: pointer;
+          transition: background 0.3s;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+          background: #000;
         }
 
         .btn-submit:disabled { opacity: 0.5; }

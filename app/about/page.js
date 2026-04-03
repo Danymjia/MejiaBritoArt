@@ -14,31 +14,33 @@ export default function About() {
       <section className="about-hero">
         <div className="container about-grid">
           
-          {/* LEFT: Image masonry */}
+          <ScrollReveal animation="reveal-up" className="about-header-mobile">
+            <h1 className="about-title">TODO COMIENZA<br/>CON UN SUEÑO</h1>
+          </ScrollReveal>
+
+          {/* MEDIA MASONRY / SINGLE IMG */}
           <div className="about-media">
-            <div className="img-wrap img-1">
-              <ScrollReveal animation="reveal-up">
-                 <Image src={img1} alt="Artist painting" fill style={{objectFit: 'cover'}} sizes="(max-width: 768px) 100vw, 50vw" />
-              </ScrollReveal>
+            <div className="img-wrap img-1 animate-fade">
+               <img 
+                 src={img1.src}
+                 alt="Artist portrait" 
+                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+               />
             </div>
-            <div className="img-wrap img-2">
+            <div className="img-wrap img-secondary img-2">
               <ScrollReveal animation="reveal-up" delay="delay-1">
                  <Image src={img2} alt="Artist hands" fill style={{objectFit: 'cover'}} sizes="(max-width: 768px) 50vw, 25vw" />
               </ScrollReveal>
             </div>
-            <div className="img-wrap img-3">
+            <div className="img-wrap img-secondary img-3">
               <ScrollReveal animation="reveal-up" delay="delay-2">
                  <Image src={img3} alt="Artist sitting" fill style={{objectFit: 'cover'}} sizes="(max-width: 768px) 50vw, 25vw" />
               </ScrollReveal>
             </div>
           </div>
 
-          {/* RIGHT: Text content */}
-          <div className="about-content">
-            <ScrollReveal animation="reveal-up">
-              <h1 className="about-title">TODO COMIENZA<br/>CON UN SUEÑO.</h1>
-            </ScrollReveal>
-
+          {/* Text content body */}
+          <div className="about-body">
             <ScrollReveal animation="reveal-up" delay="delay-1">
               <p className="about-desc">
                 Con una trayectoria dedicada a las artes plásticas, el artista ha desarrollado un lenguaje visual propio que fusiona la técnica clásica con una sensibilidad contemporánea. Cada pintura es tratada como un documento único del momento, una exploración profunda del color, la emoción y la forma.
@@ -69,15 +71,14 @@ export default function About() {
               </div>
             </ScrollReveal>
           </div>
-
         </div>
       </section>
 
       <style jsx>{`
         .about-page {
           background: var(--dark-bg);
-          padding-top: var(--nav-height);
-          padding-bottom: 10rem;
+          padding-top: calc(var(--nav-height) - 3.5rem);
+          padding-bottom: 4rem;
           min-height: 100vh;
           color: var(--dark-text);
         }
@@ -90,9 +91,16 @@ export default function About() {
         .about-grid {
           display: grid;
           grid-template-columns: 1fr 1.1fr;
-          gap: 6rem;
+          grid-template-areas: 
+            "media header"
+            "media body";
+          gap: 2rem 6rem;
           align-items: start;
         }
+
+        .about-header-mobile { grid-area: header; }
+        .about-media { grid-area: media; }
+        .about-body { grid-area: body; }
 
         /* MEDIA MASONRY */
         .about-media {
@@ -129,20 +137,19 @@ export default function About() {
         /* TEXT CONTENT */
         .about-title {
           font-family: var(--font-display);
-          font-size: clamp(3rem, 6vw, 6rem);
+          font-size: clamp(2rem, 5vw, 5rem);
           font-weight: 300;
           line-height: 1.1;
           color: var(--dark-text);
           letter-spacing: -0.02em;
           margin-top: 0;
-          margin-bottom: 2.5rem;
         }
         
         .about-desc {
           font-size: 1.1rem;
           line-height: 1.8;
           color: rgba(232, 226, 217, 0.75);
-          margin-bottom: 1.5rem;
+          margin-bottom: 2rem;
           max-width: 600px;
         }
 
@@ -176,34 +183,66 @@ export default function About() {
         /* RESPONSIVE */
         @media (max-width: 1024px) {
           .about-grid {
-             grid-template-columns: 1fr;
-             gap: 4rem;
+            grid-template-columns: 1fr;
+            gap: 4rem;
           }
           .about-media {
-             grid-auto-rows: 250px;
-             max-width: 600px;
-             margin: 0 auto;
+            grid-auto-rows: 280px;
+            max-width: 700px;
+            margin: 0 auto;
           }
         }
         
-        @media (max-width: 600px) {
-          .about-title { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
+        @media (max-width: 768px) {
+          .about-hero { padding-top: 2rem; }
           .about-page { padding-bottom: 5rem; }
-          .about-media {
-             grid-template-columns: 1fr;
-             grid-auto-rows: 250px;
-          }
-          .img-1, .img-2, .img-3 {
-             grid-column: 1 / 2;
-          }
-          .img-1 { grid-row: 1 / 2; }
-          .img-2 { grid-row: 2 / 3; }
-          .img-3 { grid-row: 3 / 4; }
-
-          .about-features {
+          .about-grid {
             grid-template-columns: 1fr;
-            gap: 2rem;
+            grid-template-areas: 
+              "header"
+              "media"
+              "body";
+            gap: 1.5rem;
           }
+          .about-title { font-size: 2.1rem; line-height: 1.2; margin-bottom: 0; }
+
+          /* En mobile dejamos solo la imagen 1 */
+          .about-media {
+            display: block; /* Simplificar grid a block en mobile */
+            max-width: 100%;
+            margin-bottom: 1.5rem;
+          }
+          .img-1 {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            background: #1A160F;
+          }
+          .img-secondary {
+            display: none !important;
+          }
+            
+
+          /* Features: 2 arriba y 1 abajo centrado */
+          .about-features {
+            grid-template-columns: 1fr 1fr;
+            row-gap: 2.5rem;
+            column-gap: 1rem;
+            padding-top: 2.5rem;
+          }
+          .feat-col:nth-child(3) {
+            grid-column: 1 / 3;
+            text-align: left;
+          }
+          .feat-col h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+          }
+          .feat-col p {
+            font-size: 0.78rem;
+            line-height: 1.5;
+          }
+
           .about-actions {
             flex-direction: column;
             gap: 1rem;

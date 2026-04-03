@@ -322,7 +322,7 @@ export default function AdminDashboard() {
                        <XAxis dataKey="name" fontSize={11} tickLine={false} axisLine={false} />
                        <YAxis fontSize={11} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
                        <Tooltip cursor={{fill: '#f8f8f8'}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}} />
-                       <Bar dataKey="revenue" fill="#000" radius={[4, 4, 0, 0]} barSize={25} />
+                       <Bar dataKey="revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={25} />
                      </BarChart>
                    </ResponsiveContainer>
                  </div>
@@ -333,7 +333,7 @@ export default function AdminDashboard() {
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie data={analyticsData.pieData} innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
-                          {analyticsData.pieData.map((e, i) => <Cell key={i} fill={['#000', '#444', '#888', '#ccc'][i % 4]} />)}
+                          {analyticsData.pieData.map((e, i) => <Cell key={i} fill={['#3b82f6', '#22c55e', '#f59e0b', '#6366f1', '#ec4899', '#8b5cf6'][i % 6]} />)}
                         </Pie>
                         <Tooltip />
                         <Legend iconType="circle" />

@@ -120,9 +120,14 @@ export default function Contact() {
         <div className="container">
           <ScrollReveal animation="reveal-up">
             <div className="custom-orders-content">
-              <div className="custom-orders-text">
-                <span className="subtitle">Servicio Exclusivo</span>
-                <h2>Obras bajo Pedido</h2>
+              <span className="subtitle co-subtitle">Servicio Exclusivo</span>
+              <h2 className="co-title">Obras bajo Pedido</h2>
+              
+              <div className="custom-orders-image">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800" alt="Artist working" />
+              </div>
+
+              <div className="custom-orders-body">
                 <p>
                   ¿Tienes una idea específica en mente? Realizo obras personalizadas adaptadas a tus espacios y preferencias. 
                   Desde retratos hasta composiciones abstractas, podemos trabajar juntos para crear la pieza perfecta para ti.
@@ -144,9 +149,6 @@ export default function Contact() {
                   <ShoppingBag size={20} />
                   Solicitar Cotización por WhatsApp
                 </button>
-              </div>
-              <div className="custom-orders-image">
-                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800" alt="Artist working" />
               </div>
             </div>
           </ScrollReveal>
@@ -239,16 +241,20 @@ export default function Contact() {
         .custom-orders-content {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 6rem;
+          grid-template-areas: 
+            "subtitle image"
+            "title image"
+            "body image";
+          gap: 1.5rem 6rem;
           align-items: center;
         }
 
-        .custom-orders-text h2 {
-          font-size: 3rem;
-          margin-bottom: 2rem;
-        }
+        .co-subtitle { grid-area: subtitle; align-self: end; margin-bottom: 0 !important; }
+        .co-title { grid-area: title; font-size: 3rem; margin-bottom: 1.5rem; }
+        .custom-orders-image { grid-area: image; }
+        .custom-orders-body { grid-area: body; align-self: start; }
 
-        .custom-orders-text p {
+        .custom-orders-body p {
           font-size: 1.2rem;
           line-height: 1.6;
           opacity: 0.8;
@@ -288,15 +294,22 @@ export default function Contact() {
         }
 
         @media (max-width: 900px) {
+          .custom-orders-section { padding: 4rem 0; }
           .custom-orders-content {
             grid-template-columns: 1fr;
-            gap: 4rem;
+            grid-template-areas: 
+              "subtitle"
+              "title"
+              "image"
+              "body";
+            gap: 1.5rem;
           }
           .custom-orders-image img {
             height: 400px;
           }
-          .custom-orders-text h2 {
+          .co-title {
             font-size: 2.5rem;
+            margin-bottom: 0.5rem;
           }
           .custom-features {
             grid-template-columns: 1fr;
@@ -305,6 +318,7 @@ export default function Contact() {
 
         @media (max-width: 768px) {
           .contact-hero { padding-top: 1rem !important; }
+          .contact-header { margin-bottom: 3rem; }
           h1 { font-size: 2.8rem; margin-bottom: 1rem; }
           .contact-header p { font-size: 1rem; }
           .contact-top-info {
@@ -312,20 +326,21 @@ export default function Contact() {
             gap: 1.5rem;
             align-items: center;
             text-align: center;
+            margin-bottom: 3rem;
           }
           .info-item {
             flex-direction: column;
             align-items: center;
             gap: 0.5rem;
           }
-          .custom-orders-text h2 { font-size: 2.2rem; }
-          .custom-orders-text p { font-size: 1.1rem; }
+          .co-title { font-size: 2.2rem; }
+          .custom-orders-body p { font-size: 1.1rem; margin-bottom: 2rem; }
           .btn-commission { width: 100%; justify-content: center; }
+          .contact-form { gap: 1.2rem; }
         }
 
         @media (max-width: 480px) {
           h1 { font-size: 2.4rem; }
-          .contact-form { gap: 1.5rem; }
           .custom-orders-image img { height: 300px; }
         }
 

@@ -597,6 +597,28 @@ export default function EditArtwork() {
           .form-split { grid-template-columns: 1fr; gap: 2rem; }
           .form-container { padding: 2rem; }
         }
+
+        @media (max-width: 768px) {
+          .py-5 { padding: 2rem 0; }
+          .form-container { padding: 1.5rem; border-radius: 0; }
+          .form-header { margin-bottom: 2rem; }
+          h1 { font-size: 1.5rem; }
+          
+          .form-actions {
+            flex-direction: column-reverse;
+            gap: 0.75rem;
+          }
+          
+          .btn-submit, .btn-cancel {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            border-radius: 10px;
+          }
+          
+          .btn-submit { margin-top: 0.5rem; }
+        }
       `}</style>
     </div>
   );
